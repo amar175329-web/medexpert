@@ -25,6 +25,10 @@ check "lowList" "low-stock shopping list"
 check "logList" "taken/skipped history view"
 check "exportCsvBtn" "CSV export"
 check "serviceWorker.register" "offline service worker register"
+check "bottomnav" "bottom navigation (5 tabs)"
+check "screen-almari" "screen routing almari"
+check "wstep2" "jodo wizard step 2"
+check "fontSel" "font size setting"
 for f in /home/ubuntu/work/medexpert/research/09-full-report-12-agents.md /home/ubuntu/work/medexpert/research/10-detail-decision-report.md /home/ubuntu/work/medexpert/research/11-phase2-plan.md; do
   [ -f "$f" ] && echo "OK: doc $f" || { echo "FAIL: doc $f"; fail=1; }
 done

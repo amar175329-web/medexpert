@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0E4A38">
 <meta name="referrer" content="no-referrer">
 <script>
 /* Import map for PP-OCR (ppu-paddle-ocr) - sirf naam-map hai, kuch download nahi hota.
@@ -11,78 +12,131 @@
 </script>
 <title>MedExpert — Ghar ki Dawai Almari</title>
 <style>
-  :root{--bg:#f4f6f1;--card:#ffffff;--ink:#17231b;--muted:#5b6b5f;--brand:#1f7a4d;--brand-d:#145c39;--red:#b42318;--red-bg:#fdecea;--yel-bg:#fff3cd;--yel-ink:#7a5200;--grn-bg:#e7f6ee;--grn-ink:#145c39;--line:#dfe6dd;--radius:16px}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.45}
-  header{background:var(--brand-d);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:5}
-  header h1{font-size:24px;margin:0}
-  header p{margin:2px 0 0;font-size:15px;opacity:.92}
-  main{max-width:880px;margin:0 auto;padding:14px 14px 40px}
-  h2{font-size:21px;margin:22px 0 8px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin:10px 0}
-  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-  button,.btn{font-size:18px;min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid var(--brand);background:#fff;color:var(--brand-d);cursor:pointer;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-  button.primary,.btn.primary{background:var(--brand);color:#fff}
-  button.danger{border-color:var(--red);color:var(--red)}
-  button:disabled{opacity:.45;cursor:not-allowed}
-  .big-emergency{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important;font-size:22px;min-height:64px;width:100%}
-  input,select{font-size:18px;padding:12px;border:2px solid #b9c6bb;border-radius:12px;width:100%;background:#fff;color:var(--ink)}
-  label{font-weight:600;display:block;margin:12px 0 4px}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  @media(max-width:560px){.grid{grid-template-columns:1fr}}
-  .badge{display:inline-block;padding:3px 12px;border-radius:999px;font-weight:700;font-size:15px}
-  .b-expired{background:var(--red-bg);color:var(--red)}
-  .b-soon{background:var(--yel-bg);color:var(--yel-ink)}
-  .b-good{background:var(--grn-bg);color:var(--grn-ink)}
-  .b-none{background:#eef1ee;color:var(--muted)}
-  .med h3{margin:2px 0 4px;font-size:20px}
-  .muted{color:var(--muted);font-size:15px}
-  .chips{display:flex;gap:8px;flex-wrap:wrap}
-  .chip{border:2px solid #b9c6bb;background:#fff;border-radius:999px;padding:8px 14px;font-size:16px;cursor:pointer;min-height:44px}
-  .chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
-  .warnbox{background:var(--yel-bg);border:2px solid #d9a400;border-radius:12px;padding:10px 12px;margin:10px 0}
-  .errbox{background:var(--red-bg);border:2px solid var(--red);border-radius:12px;padding:10px 12px;margin:10px 0}
-  .okbox{background:var(--grn-bg);border:2px solid var(--brand);border-radius:12px;padding:10px 12px;margin:10px 0}
-  .hidden{display:none!important}
-  img.preview{max-width:100%;border-radius:12px;border:1px solid var(--line);margin-top:8px}
-  .topbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
-  select.inline{width:auto}
-  footer{max-width:880px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:14px}
-  @media print{header,form,.no-print{display:none!important}body{background:#fff}}
+:root{--bg:#F2F5F1;--card:#ffffff;--ink:#1A2A24;--muted:#5A6E64;--brand:#14634A;--brand-deep:#0E4A38;--brand-soft:#E3F2E9;--haldi:#B7791F;--haldi-bg:#FFF3D6;--red:#B3261E;--red-ink:#7A1F1A;--red-bg:#FDECEA;--yel-bg:#FFF3D6;--yel-ink:#6B4A00;--grn-bg:#E3F2E9;--grn-ink:#0E4A38;--line:#D8E2DA;--radius:18px;--shadow:0 1px 2px rgba(26,42,36,.06),0 8px 24px rgba(26,42,36,.07)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.55;touch-action:manipulation;-webkit-tap-highlight-color:rgba(20,99,74,.18);padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+header{background:var(--brand-deep);color:#fff;padding:18px 18px 16px;position:sticky;top:0;z-index:40;border-bottom:5px solid var(--haldi);box-shadow:0 4px 18px rgba(14,74,56,.18)}
+header h1{font-size:26px;margin:0;letter-spacing:.2px}
+header p{margin:3px 0 0;font-size:15px;opacity:.92}
+main{max-width:880px;margin:0 auto;padding:18px 16px 44px}
+h2{font-size:24px;margin:6px 0 12px;line-height:1.3;text-wrap:balance}
+h2::after{content:"";display:block;width:46px;height:5px;border-radius:99px;background:var(--haldi);margin-top:8px}
+h3{font-size:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:14px 0;box-shadow:var(--shadow)}
+.card.med{border-left:6px solid var(--brand)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+button,.btn{font-size:18px;min-height:56px;padding:12px 22px;border-radius:14px;border:2px solid var(--brand);background:#fff;color:var(--brand-deep);cursor:pointer;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:background-color .18s ease,transform .12s ease;font-family:inherit}
+button:hover,.btn:hover{background:var(--brand-soft)}
+button:active,.btn:active{transform:scale(.98)}
+button.primary,.btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+button.primary:hover,.btn.primary:hover{background:var(--brand-deep)}
+button.danger{border-color:var(--red);color:var(--red)}
+button.danger:hover{background:var(--red-bg)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--haldi);outline-offset:2px}
+.big-emergency{background:#fff!important;border:3px solid var(--red)!important;color:var(--red-ink)!important;font-size:22px;min-height:68px;width:100%;border-radius:16px;box-shadow:var(--shadow)}
+.big-emergency:hover{background:var(--red-bg)!important}
+input,select{font-size:18px;padding:13px 14px;border:2px solid #B9CFC2;border-radius:12px;width:100%;background:#fff;color:var(--ink);min-height:54px;font-family:inherit}
+input:focus,select:focus{border-color:var(--brand)}
+label{font-weight:700;display:block;margin:14px 0 6px;font-size:17px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;font-weight:800;font-size:15px;line-height:1.25}
+.b-expired{background:var(--red-bg);color:var(--red-ink);border:1.5px solid var(--red)}
+.b-soon{background:var(--yel-bg);color:var(--yel-ink);border:1.5px solid var(--haldi)}
+.b-good{background:var(--grn-bg);color:var(--grn-ink);border:1.5px solid var(--brand)}
+.b-none{background:#EEF2EE;color:var(--muted);border:1.5px solid var(--line)}
+.med h3{margin:2px 0 4px;font-size:23px;line-height:1.3}
+.muted{color:var(--muted);font-size:15.5px}
+.num{font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{border:2px solid var(--brand);border-radius:999px;padding:10px 18px;font-size:17px;cursor:pointer;min-height:50px;background:#fff;color:var(--brand-deep);font-weight:700}
+.chip.on{background:var(--brand);color:#fff}
+.warnbox{background:var(--haldi-bg);border:1.5px solid var(--haldi);border-left-width:7px;border-radius:14px;padding:14px 16px;margin:12px 0;color:#54400A}
+.warnbox.dose{background:#fff;border:1.5px solid var(--line);border-left:7px solid var(--brand);color:var(--ink);box-shadow:var(--shadow)}
+.errbox{background:var(--red-bg);border:1.5px solid var(--red);border-radius:12px;padding:12px 14px;margin:12px 0;color:var(--red-ink)}
+.okbox{background:var(--grn-bg);border:1.5px solid var(--brand);border-radius:12px;padding:12px 14px;margin:12px 0;color:var(--grn-ink)}
+.hidden{display:none!important}
+img.preview{max-width:100%;border-radius:14px;border:1px solid var(--line);margin-top:10px}
+.topbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+select.inline{width:auto}
+footer{max-width:880px;margin:0 auto;padding:6px 18px 30px;color:var(--muted);font-size:14px;line-height:1.6}
+.screen{display:none}
+.screen.active{display:block}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1.5px solid var(--line);display:flex;justify-content:space-around;align-items:flex-end;padding:8px 6px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(26,42,36,.10)}
+.bottomnav a{flex:1;text-align:center;text-decoration:none;color:var(--muted);font-size:13.5px;font-weight:700;padding:6px 2px 2px;border-radius:10px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.bottomnav a .ico{font-size:22px;line-height:1}
+.bottomnav a.on{color:var(--brand-deep)}
+.bottomnav a.on .ico{background:var(--brand-soft);border-radius:999px;padding:4px 14px}
+.bottomnav a.nav-add{color:#fff}
+.bottomnav a.nav-add .ico{background:var(--brand);color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;margin-top:-26px;border:4px solid #fff;box-shadow:0 8px 20px rgba(20,99,74,.35)}
+.bottomnav a.nav-add span.lbl{color:var(--brand-deep);margin-top:2px}
+.stepbar{display:flex;gap:8px;align-items:center;margin:4px 0 14px}
+.stepbar .dot{flex:1;height:8px;border-radius:99px;background:var(--line)}
+.stepbar .dot.done{background:var(--brand)}
+.stepbar .dot.now{background:var(--haldi)}
+.step-title{font-size:16px;font-weight:800;color:var(--brand-deep);margin:0 0 4px}
+.greet{font-size:19px;margin:2px 0 4px}
+.greet strong{color:var(--brand-deep)}
+html[data-font="m"] body{font-size:16.5px}
+html[data-font="m"] button,html[data-font="m"] .btn{font-size:16.5px;min-height:50px}
+html[data-font="xl"] body{font-size:21px}
+html[data-font="xl"] button,html[data-font="xl"] .btn{font-size:21px;min-height:64px;padding:14px 24px}
+html[data-font="xl"] input,html[data-font="xl"] select{font-size:21px;min-height:62px}
+html[data-font="xl"] .med h3{font-size:26px}
+html[data-font="xl"] h2{font-size:28px}
+html[data-font="xl"] .bottomnav a{font-size:15px}
+html[data-font="xl"] .chip{font-size:19px;min-height:56px}
+@media(min-width:1024px){
+  body{padding-bottom:30px;padding-left:264px}
+  header{left:264px}
+  .bottomnav{left:0;right:auto;top:0;bottom:auto;width:264px;height:100%;flex-direction:column;justify-content:flex-start;align-items:stretch;padding:92px 16px 16px;gap:8px;border-top:none;border-right:1.5px solid var(--line)}
+  .bottomnav a{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;font-size:18px;padding:12px 16px;min-height:58px;text-align:left}
+  .bottomnav a .ico{font-size:24px}
+  .bottomnav a.on{background:var(--brand-soft);border-radius:14px}
+  .bottomnav a.on .ico{background:transparent;padding:0}
+  .bottomnav a.nav-add{background:var(--brand);border-radius:16px;margin-top:10px}
+  .bottomnav a.nav-add .ico{margin-top:0;width:40px;height:40px;font-size:26px;border:none;box-shadow:none;background:#fff;color:var(--brand)}
+  .bottomnav a.nav-add span.lbl{color:#fff}
+  #almariScreen .cards{display:block}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@media print{header,form,.no-print,.bottomnav{display:none!important}body{background:#fff;padding:0}main{max-width:none} .screen{display:none!important} .screen.print-screen{display:block!important}}
 </style>
 </head>
 <body>
 <header>
   <div class="topbar">
     <div><h1>💊 MedExpert</h1><p data-hi="Ghar ki dawai-almari — parivaar ke liye" data-en="Home medicine cabinet — for the family">Ghar ki dawai-almari — parivaar ke liye</p></div>
-    <div class="row">
-      <button type="button" id="langBtn" class="no-print">English</button>
-      <select id="roleSel" class="inline no-print" aria-label="Role">
-        <option value="editor">Editor (caregiver)</option>
-        <option value="viewer">Viewer</option>
-      </select>
-    </div>
+    <div class="no-print muted" style="color:#D9EDE2">Ghar ki dawai-almari</div>
   </div>
 </header>
 
 <main>
+  <div class="screen" id="screen-aaj">
+  <p class="greet">Namaste 🙏 <strong id="greetName">Dost</strong> — aaj ki dawai aur expiry warning yahan dikhegi.</p>
   <a class="btn big-emergency" href="tel:112" data-hi="🚨 112 par call karo (Emergency)" data-en="🚨 Call 112 (Emergency)">🚨 112 par call karo (Emergency)</a>
 
   <section class="card">
     <div class="topbar"><h2 style="margin:0" data-hi="Aaj ki dawai" data-en="Today's doses">Aaj ki dawai</h2>
     <button type="button" id="notifyBtn" class="no-print" data-hi="Reminder ON karo" data-en="Turn reminders ON">Reminder ON karo</button></div>
     <div id="dueList"><p class="muted">Koi samay aane wali dawai nahi.</p></div>
-    <div id="dueMsg"></div>
+    <div id="dueMsg" aria-live="polite"></div>
   </section>
 
+  </div>
+  <div class="screen" id="screen-sawal">
   <section class="card no-print">
     <h2 style="margin-top:0" data-hi="Sawal poochho — ghar par kya hai?" data-en="Ask — what do I have at home?">Sawal poochho — ghar par kya hai?</h2>
     <p class="muted" data-hi="Sirf tumhari likhi hui dawaiyon me se jawab milega. Dose ki salah nahi milegi — doctor/pharmacist se poochho." data-en="Answers come only from medicines you entered. No dose advice — ask a doctor/pharmacist.">Sirf tumhari likhi hui dawaiyon me se jawab milega. Dose ki salah nahi milegi — doctor/pharmacist se poochho.</p>
     <label for="q">Jaise: sar dard, bukhaar, acidity</label>
     <div class="row"><input id="q" style="flex:1" placeholder="sar dard"><button type="button" class="primary" id="askBtn" data-hi="Dhoondho" data-en="Search">Dhoondho</button></div>
-    <div id="answer"></div>
+    <div id="answer" aria-live="polite"></div>
   </section>
 
+  </div>
+  <div class="screen" id="screen-almari">
   <section>
     <div class="topbar"><h2 data-hi="Meri Almari" data-en="My Cabinet">Meri Almari</h2>
     <div class="row no-print"><button type="button" id="demoBtn" data-hi="Demo dawaiyan bharo" data-en="Fill demo medicines">Demo dawaiyan bharo</button></div></div>
@@ -91,35 +145,61 @@
     <div class="card" id="lowCard"><h3 style="margin-top:0">🛒 Khatam hone wali — shopping list</h3><div id="lowList"><p class="muted">Abhi koi dawai kam nahi hai.</p></div></div>
   </section>
 
+  </div>
+  <div class="screen" id="screen-jodo">
   <form id="addForm" class="card no-print">
     <h2 style="margin-top:0" data-hi="Nayi dawai jodo" data-en="Add medicine">Nayi dawai jodo</h2>
+    <p class="step-title" id="stepTitle">Step 1 / 3 — Strip ki photo lo</p>
+    <div class="stepbar" aria-hidden="true"><span class="dot now" id="dot1"></span><span class="dot" id="dot2"></span><span class="dot" id="dot3"></span></div>
+    <div id="wstep1">
     <label for="photo" data-hi="1) Strip/box ki photo lo (confirm tum karoge)" data-en="1) Take strip/box photo (you will confirm)">1) Strip/box ki photo lo (confirm tum karoge)</label>
     <input id="photo" type="file" accept="image/*" capture="environment">
     <div class="row" style="margin-top:8px"><button type="button" id="ocrBtn">Photo se padho — phone par hi (local OCR)</button></div>
-    <div id="ocrMsg"></div>
+    <div id="ocrMsg" aria-live="polite"></div>
     <img id="photoPrev" class="preview hidden" alt="Dawai ki photo">
-    <p class="muted">Photo sirf yahan dikhane ke liye hai — AI padhna production me juddga. Abhi neeche haath se confirm karo.</p>
-    <label>2) <span data-hi="Confirm karo — brand naam" data-en="Confirm — brand name">Confirm karo — brand naam</span> *</label>
-    <input id="f_name" required placeholder="Jaise: Paracetamol 500">
+    <p class="muted">Photo phone par hi padhi jayegi (local OCR) — kahin bheji nahi jati. Naam/expiry aage tum khud pakka karoge.</p>
+    <div class="row" style="margin-top:14px"><button type="button" class="primary" id="toStep2" style="flex:1">Aage badho — naam aur expiry pakka karo</button></div>
+    </div>
+    <div id="wstep2" class="hidden">
+    <label><span data-hi="Confirm karo — brand naam" data-en="Confirm — brand name">Confirm karo — brand naam</span> *</label>
+    <input id="f_name" placeholder="Jaise: Paracetamol 500…" autocomplete="off">
     <div class="grid">
       <div><label>Salt / Strength</label><input id="f_salt" placeholder="Paracetamol 500mg"></div>
       <div><label data-hi="Kis kaam ke liye hai?" data-en="What is it for?">Kis kaam ke liye hai?</label><input id="f_purpose" placeholder="sar dard, bukhaar"></div>
-      <div><label data-hi="Expiry date *" data-en="Expiry date *">Expiry date *</label><input id="f_exp" type="date" required></div>
+      <div><label data-hi="Expiry date *" data-en="Expiry date *">Expiry date *</label><input id="f_exp" type="date"></div>
       <div><label data-hi="Khulne ke baad expiry (syrup/drop ho to)" data-en="Opened expiry (syrup/drops)">Khulne ke baad expiry (syrup/drop ho to)</label><input id="f_openexp" type="date"></div>
       <div><label data-hi="Kitni goliyan/doc?" data-en="How many left?">Kitni goliyan/doc?</label><input id="f_qty" type="number" min="0" value="10"></div>
       <div><label data-hi="Kahan rakhi hai?" data-en="Where kept?">Kahan rakhi hai?</label><input id="f_loc" placeholder="Almari upar / fridge"></div>
+    </div>
+    <label>Batch No. (ho to)</label><input id="f_batch" placeholder="Jaise: AB1234…" autocomplete="off">
+    <div id="step2Msg"></div>
+    <div class="row" style="margin-top:14px"><button type="button" id="back1">Peeche</button><button type="button" class="primary" id="toStep3" style="flex:1">Aage — kiske liye aur kis samay</button></div>
+    </div>
+    <div id="wstep3" class="hidden">
+    <div class="grid">
       <div><label data-hi="Kiske liye?" data-en="For whom?">Kiske liye?</label><select id="f_member"></select></div>
       <div><label data-hi="Kahan se li?" data-en="Bought from?">Kahan se li?</label>
         <select id="f_source"><option>Local chemist</option><option>Doctor prescription</option><option>Hospital pharmacy</option><option>Online pharmacy</option><option>Ghar par banayi (home remedy)</option><option>Doosri jagah</option></select></div>
     </div>
     <label data-hi="Roz kis samay? (comma se, jaise 08:00, 20:00)" data-en="Daily times? (comma separated)">Roz kis samay? (comma se, jaise 08:00, 20:00)</label>
-    <input id="f_times" placeholder="08:00, 20:00">
-    <label>Batch No. (ho to)</label><input id="f_batch">
-    <div class="row" style="margin-top:14px"><button type="submit" class="primary" id="saveBtn" data-hi="Almari me rakho" data-en="Save to cabinet">Almari me rakho</button>
+    <input id="f_times" placeholder="08:00, 20:00…" inputmode="numeric">
+    <div class="row" style="margin-top:14px"><button type="button" id="back2">Peeche</button><button type="submit" class="primary" id="saveBtn" style="flex:1" data-hi="Almari me rakho" data-en="Save to cabinet">Almari me rakho</button>
     <button type="button" id="clearBtn" data-hi="Saaf karo" data-en="Clear">Saaf karo</button></div>
-    <div id="formMsg"></div>
+    <div id="formMsg" aria-live="polite"></div>
+    </div>
   </form>
 
+  </div>
+  <div class="screen" id="screen-parivaar">
+  <section class="card no-print">
+    <h2 style="margin-top:0">Settings</h2>
+    <div class="grid">
+      <div><label for="langBtn">Bhasha / Language</label><button type="button" id="langBtn" style="width:100%">English</button></div>
+      <div><label for="roleSel">Aapka role</label><select id="roleSel"><option value="editor">Editor — badlav kar sakta hai</option><option value="viewer">Viewer — sirf dekh sakta hai</option></select></div>
+      <div><label for="fontSel">Akshar ka size</label><select id="fontSel"><option value="m">Madhyam</option><option value="l" selected>Bada</option><option value="xl">Bahut bada</option></select></div>
+    </div>
+    <p class="muted" style="margin-top:10px">Viewer mode me dawai jodna/badlav band rehta hai. Akshar bada karne se sab button aur naam bade ho jayenge.</p>
+  </section>
   <section class="card">
     <h2 style="margin-top:0" data-hi="Medical ID (emergency ke liye)" data-en="Medical ID (for emergency)">Medical ID (emergency ke liye)</h2>
     <p class="muted">Jo tum likhoge wahi dikhega. Galti ho to theek kar lena.</p>
@@ -137,7 +217,7 @@
   <section class="card no-print">
     <h2 style="margin-top:0" data-hi="Family member jodo" data-en="Add family member">Family member jodo</h2>
     <div class="row"><input id="newProfile" style="flex:1" placeholder="Naam likho — jaise Maa, Papa"><button type="button" id="addProfileBtn" data-hi="Jodo" data-en="Add">Jodo</button></div>
-    <p class="muted">Viewer mode upar dayein kone se chuno — viewer dawai jodega/nahi, sirf dekhega.</p>
+    <p class="muted">Viewer mode Parivaar screen ke Settings me chuno — viewer dawai jodega/nahi, sirf dekhega.</p>
     <div class="row" style="margin-top:8px">
       <button type="button" id="exportBtn" data-hi="Saara data download (JSON)" data-en="Download all data (JSON)">Saara data download (JSON)</button>
       <button type="button" id="exportCsvBtn">Dawai list download (CSV)</button>
@@ -148,7 +228,15 @@
     <h3 style="margin:16px 0 6px">Pichhla hisaab — taken / skipped</h3>
     <div id="logList"><p class="muted">Abhi koi dose mark nahi hua hai.</p></div>
   </section>
+  </div>
 </main>
+<nav class="bottomnav no-print" aria-label="Main menu">
+  <a href="#aaj" data-nav="aaj"><span class="ico" aria-hidden="true">🏠</span><span>Aaj</span></a>
+  <a href="#almari" data-nav="almari"><span class="ico" aria-hidden="true">🧰</span><span>Almari</span></a>
+  <a href="#jodo" data-nav="jodo" class="nav-add"><span class="ico" aria-hidden="true">+</span><span class="lbl">Jodo</span></a>
+  <a href="#sawal" data-nav="sawal"><span class="ico" aria-hidden="true">💬</span><span>Sawal</span></a>
+  <a href="#parivaar" data-nav="parivaar"><span class="ico" aria-hidden="true">👨‍👩‍👧</span><span>Parivaar</span></a>
+</nav>
 <footer>
   <p><strong>Safety:</strong> Ye app sirf tumhari likhi jankari yaad dilata hai. Ye doctor/pharmacist ki salah ki jagah nahi hai. Dawai lene se pehle label aur doctor ki salah zaroor dekho. Expired dawai mat lo. Photo padhna phone par hi local PP-OCRv6 tiny (pehli baar ~20 MB download, photo bahar nahi jati) se draft ban sakta hai, fail ho to Tesseract fallback hai; par accuracy pakki nahi hai isliye haath se confirm lazmi hai. Data sirf is phone/browser me rehta hai (localStorage).</p>
 </footer>
@@ -164,7 +252,7 @@ function startEdit(id){const m=state.meds.find(x=>x.id===id); if(!m||isViewer())
   $('f_name').value=m.name||''; $('f_salt').value=m.salt||''; $('f_purpose').value=m.purpose||''; $('f_exp').value=m.expiry||''; $('f_openexp').value=m.openExp||''; $('f_qty').value=m.qty||0; $('f_loc').value=m.location||''; $('f_member').value=m.member||state.active; $('f_source').value=m.source||'Local chemist'; $('f_times').value=(m.times||[]).join(', '); $('f_batch').value=m.batch||'';
   const sb=$('saveBtn'); if(sb) sb.textContent='Badlav save karo';
   $('formMsg').innerHTML='<div class="warnbox">Edit ho raha hai: <strong>'+esc(m.name)+'</strong> — neeche sahi karke "Badlav save karo" dabao.</div>';
-  $('addForm').scrollIntoView({behavior:'smooth'});
+  location.hash='jodo'; showScreen('jodo'); showStep(2);
 }
 const $=id=>document.getElementById(id);
 const isViewer=()=>role==='viewer';
@@ -301,11 +389,11 @@ $('addForm').addEventListener('submit',e=>{
   state.meds.unshift({id:'m'+Date.now(),name,salt:$('f_salt').value.trim(),purpose:$('f_purpose').value.trim(),expiry:exp,openExp:$('f_openexp').value,qty:q0,batches:[{qty:q0,expiry:exp,openExp:$('f_openexp').value,batch:$('f_batch').value.trim()}],location:$('f_loc').value.trim(),member:$('f_member').value,source:$('f_source').value,batch:$('f_batch').value.trim(),times:times0,lastTaken:''});
   audit('medicine add',name);
   }
-  save(); e.target.reset(); $('photoPrev').classList.add('hidden'); render();
+  save(); e.target.reset(); $('photoPrev').classList.add('hidden'); showStep(1); location.hash='almari'; showScreen('almari'); render();
   $('formMsg').innerHTML='<div class="okbox">Ho gaya — dawai almari me jud gayi. Upar list me dekho.</div>';
   window.scrollTo({top:0,behavior:'smooth'});
 });
-$('clearBtn').onclick=()=>{editingId=null; const sb=$('saveBtn'); if(sb) sb.textContent='Almari me rakho'; $('addForm').reset();$('photoPrev').classList.add('hidden')};
+$('clearBtn').onclick=()=>{editingId=null; const sb=$('saveBtn'); if(sb) sb.textContent='Almari me rakho'; $('addForm').reset(); showStep(1);$('photoPrev').classList.add('hidden')};
 $('addProfileBtn').onclick=()=>{const v=$('newProfile').value.trim(); if(!v)return; if(!state.profiles.includes(v))state.profiles.push(v); state.active=v; $('newProfile').value=''; save(); render();};
 $('saveMedId').onclick=()=>{if(isViewer()){$('medIdMsg').innerHTML='<div class="errbox">Viewer mode me badlav nahi hoga.</div>';return} state.medId={name:$('m_name').value.trim(),allergy:$('m_allergy').value.trim(),cond:$('m_cond').value.trim(),emerg:$('m_emerg').value.trim()}; audit('Medical ID save',''); save(); renderMedId(); renderAudit(); $('medIdMsg').innerHTML='<div class="okbox">Medical ID save ho gayi.</div>';};
 $('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='medexpert-data.json'; a.click();};
@@ -316,7 +404,7 @@ $('demoBtn').onclick=()=>{
     {id:'d1',name:'Paracetamol 500',salt:'Paracetamol 500mg',purpose:'sar dard, bukhaar',expiry:d(3),openExp:'',qty:6,location:'Almari upar',member:state.profiles[0],source:'Local chemist',batch:'',times:['08:00','20:00'],lastTaken:''},
     {id:'d2',name:'Metformin 500 (demo)',salt:'Metformin',purpose:'sugar (doctor ne di)',expiry:d(240),openExp:'',qty:40,location:'Almari upar',member:state.profiles[0],source:'Doctor prescription',batch:'',times:['08:00','20:00'],lastTaken:''},
     {id:'d3',name:'Purani Cough Syrup (demo)',salt:'Cough syrup',purpose:'khansi',expiry:d(-5),openExp:'',qty:3,location:'Kitchen',member:state.profiles[0],source:'Local chemist',batch:'',times:[],lastTaken:''}
-  ]; save(); render(); alert('Demo dawaiyan bhar gayi hain — check karke apni asal list banao.');
+  ]; state.active='Sab'; save(); render(); alert('Demo dawaiyan bhar gayi hain — check karke apni asal list banao.');
 };
 $('notifyBtn').onclick=async()=>{if(!('Notification' in window)){$('dueMsg').innerHTML='<div class="errbox">Is phone/browser me notification nahi chalega. App khula rakho — samay par yahan dikhega.</div>';return}
   const p=await Notification.requestPermission(); $('dueMsg').innerHTML=p==='granted'?'<div class="okbox">Reminder ON ho gaya. Dhyaan do: browser/app band ho to reminder miss ho sakta hai (PWA limit) — production me native alarm wala plan hai.</div>':'<div class="errbox">Permission nahi mili — upar "Aaj ki dawai" wali list dekho.</div>';};
@@ -335,6 +423,20 @@ $('askBtn').onclick=()=>{
   box.innerHTML=h;
 };
 setInterval(()=>{renderDue(); if('Notification' in window && Notification.permission==='granted'){const now=new Date(),hhmm=now.toTimeString().slice(0,5),today=now.toISOString().slice(0,10); state.meds.forEach(m=>{(m.times||[]).forEach(t=>{const snoozed=m.snoozedUntil&&m.snoozedUntil[t]&&Date.parse(m.snoozedUntil[t])>Date.now(); if(t===hhmm&&!snoozed&&!slotDone(m,today,t)) new Notification('Dawai ka samay: '+m.name,{body:'Label/doctor ke hisaab se di gayi dawai lo. Bachi hui: '+m.qty})})})}},30000);
+function showStep(n){wizardStep=n; ['wstep1','wstep2','wstep3'].forEach((id,i)=>{$(id).classList.toggle('hidden',i!==n-1)}); [1,2,3].forEach(i=>{const d=$('dot'+i); if(d) d.className='dot'+(i<n?' done':i===n?' now':'')}); const t=$('stepTitle'); if(t) t.textContent=n===1?'Step 1 / 3 — Strip ki photo lo':n===2?'Step 2 / 3 — Naam aur expiry pakka karo':'Step 3 / 3 — Kiske liye, kahan rakhi, kis samay';}
+let wizardStep=1;
+if($('toStep2')) $('toStep2').onclick=()=>showStep(2);
+if($('back1')) $('back1').onclick=()=>showStep(1);
+if($('back2')) $('back2').onclick=()=>showStep(2);
+if($('toStep3')) $('toStep3').onclick=()=>{const nm=$('f_name').value.trim(), ex=$('f_exp').value; const m=$('step2Msg'); if(!nm||!ex){m.innerHTML='<div class="errbox">Naam aur expiry date zaroor bharo — bina inke dawai almari me nahi jud sakti.</div>'; (!nm?$('f_name'):$('f_exp')).focus(); return;} m.innerHTML=''; showStep(3);};
+const SCREENS=['aaj','almari','jodo','sawal','parivaar'];
+function showScreen(name){if(!SCREENS.includes(name)) name='aaj'; SCREENS.forEach(s=>{const el=$('screen-'+s); if(el) el.classList.toggle('active',s===name)}); document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===name)); document.querySelectorAll('.screen').forEach(el=>el.classList.toggle('print-screen',el.id==='screen-'+name)); window.scrollTo({top:0}); if(name==='aaj'){const g=$('greetName'); if(g) g.textContent=(state.active&&state.active!=='Sab')?state.active:'Parivaar';}}
+function routeFromHash(){const n=(location.hash||'#aaj').slice(1); showScreen(SCREENS.includes(n)?n:'aaj');}
+window.addEventListener('hashchange',routeFromHash);
+document.querySelectorAll('[data-nav]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault(); if(location.hash==='#'+a.dataset.nav){showScreen(a.dataset.nav)}else{location.hash=a.dataset.nav}}));
+if($('fontSel')){$('fontSel').addEventListener('change',e=>{document.documentElement.dataset.font=e.target.value; try{localStorage.setItem('medexpert_font',e.target.value)}catch(err){}}); try{const fv=localStorage.getItem('medexpert_font'); if(fv){document.documentElement.dataset.font=fv; $('fontSel').value=fv;}}catch(err){}}
+showStep(1);
+routeFromHash();
 render();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});}
 </script>
