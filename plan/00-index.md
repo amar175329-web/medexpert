@@ -14,6 +14,7 @@ Ye legal advice nahi hai, research par bana plan hai (source: research/11-phase2
 | `03-user-flow-and-screens.md` | Screen-by-screen flow: har screen ka purpose, kya input lega, states (khali/galti/loading), Hindi copy, bade font/button |
 | `04-data-model-and-api.md` | Data model (entities/fields/rishton), FEFO+undo rule, localStorage se server migration, API spec ki list |
 | `05-security-threat-test-risk.md` | DPDP/privacy, threats, test plan, risk list, Bj se poochhne wale sawal |
+| `06-design-redesign-plan.md` | Design diagnosis + naya design system/nav/screens plan (code se pehle approval) |
 
 ## Ek line me product
 MedExpert = Parivaar ke liye Ghar ki Dawai-Almari (Family Home Medicine Cabinet), India-first, Hindi-first, PWA-first, caregiver-first (source: research/11-phase2-plan.md, research/09 §9).
