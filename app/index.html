@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0E4A38">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Noto+Serif+Devanagari:wght@600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E4A38'/%3E%3Cpath d='M28 14h8v14h14v8H36v14h-8V36H14v-8h14z' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta name="referrer" content="no-referrer">
 <script>
@@ -122,13 +125,33 @@ html[data-font="xl"] .chip{font-size:19px;min-height:56px}
 .chips.sscroll .chip{flex:0 0 auto}
 .qchip{cursor:pointer}
 
+
+header{background:linear-gradient(135deg,var(--brand-deep),var(--brand))}
+h1,h2{font-family:"Noto Serif Devanagari","Noto Sans Devanagari",serif}
+.topbar>h2{flex:1;min-width:0}
+.headpill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:7px 14px;font-size:14.5px;font-weight:700;white-space:nowrap}
+::selection{background:#BFE3D2}
+.statstrip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 4px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 8px;text-align:center;box-shadow:var(--shadow);text-decoration:none;color:var(--ink);display:block}
+.stat b{font-size:25px;display:block;color:var(--brand-deep);font-variant-numeric:tabular-nums;line-height:1.1}
+.stat span{font-size:13.5px;color:var(--muted);font-weight:700;line-height:1.3;display:block;margin-top:3px}
+.timepill{background:var(--brand-soft);color:var(--brand-deep);border-radius:999px;padding:4px 12px;font-weight:900}
+.med-actions{gap:10px}
+.med-actions [data-took]{flex:1 1 100%}
+@media(min-width:640px){.med-actions [data-took]{flex:0 1 auto}}
+
+#notifyBtn{white-space:nowrap;min-height:48px;padding:8px 16px;font-size:16px;flex:0 0 auto}
+.topbar{align-items:center}
+#clearBtn{border:none;background:transparent;color:var(--muted);min-height:44px;font-size:15.5px;margin-left:auto}
+#clearBtn:hover{background:var(--brand-soft)}
+@media(min-width:1024px){.bottomnav a.nav-add{background:transparent}.bottomnav a.nav-add span.lbl{color:var(--muted)}.bottomnav a.nav-add .ico{background:var(--brand)!important;color:#fff!important}.bottomnav a.nav-add:hover{background:var(--brand-soft)}}
 @media print{header,form,.no-print,.bottomnav{display:none!important}body{background:#fff;padding:0}main{max-width:none} .screen{display:none!important} .screen.print-screen{display:block!important}}
 </style>
 </head>
 <body>
 <header>
   <div class="topbar">
-    <div><h1><span class="logo" aria-hidden="true">+</span>MedExpert</h1><p data-hi="Ghar ki dawai-almari — parivaar ke liye" data-en="Home medicine cabinet — for the family">Ghar ki dawai-almari — parivaar ke liye</p></div>
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h1><span class="logo" aria-hidden="true">+</span>MedExpert</h1><span class="headpill no-print" id="headProfile">Main</span></div><p data-hi="Ghar ki dawai-almari — parivaar ke liye" data-en="Home medicine cabinet — for the family">Ghar ki dawai-almari — parivaar ke liye</p></div>
   </div>
 </header>
 
@@ -137,9 +160,14 @@ html[data-font="xl"] .chip{font-size:19px;min-height:56px}
   <p class="greet">Namaste <strong id="greetName">Dost</strong> — aaj ki dawai aur expiry warning yahan dikhegi.</p>
   <a class="btn big-emergency" href="tel:112" data-hi="112 par call karo (Emergency)" data-en="Call 112 (Emergency)">112 par call karo (Emergency)</a>
 
+  <div class="statstrip no-print" aria-label="Aaj ka summary">
+    <a class="stat" href="#aaj"><b id="statDue">0</b><span>Aaj ki dawai</span></a>
+    <a class="stat" href="#almari"><b id="statSoon">0</b><span>Jaldi expiry</span></a>
+    <a class="stat" href="#almari"><b id="statLow">0</b><span>Kam stock</span></a>
+  </div>
   <section class="card">
     <div class="topbar"><h2 style="margin:0" data-hi="Aaj ki dawai" data-en="Today's doses">Aaj ki dawai</h2>
-    <button type="button" id="notifyBtn" class="no-print" data-hi="Reminder ON karo" data-en="Turn reminders ON">Reminder ON karo</button></div>
+    <button type="button" id="notifyBtn" class="no-print" aria-label="Dose reminder ON karo" data-hi="Reminder ON" data-en="Reminders ON">Reminder ON</button></div>
     <div id="dueList"><p class="muted">Koi samay aane wali dawai nahi.</p></div>
     <div id="dueMsg" aria-live="polite"></div>
   </section>
@@ -155,6 +183,12 @@ html[data-font="xl"] .chip{font-size:19px;min-height:56px}
       <button type="button" class="chip qchip">sar dard</button><button type="button" class="chip qchip">bukhaar</button><button type="button" class="chip qchip">khansi</button><button type="button" class="chip qchip">acidity</button><button type="button" class="chip qchip">gas</button>
     </div>
     <div id="answer" aria-live="polite"></div>
+    <div style="margin-top:18px;border-top:1.5px solid var(--line);padding-top:14px">
+      <h3 style="margin:0 0 8px">Ye kaise kaam karta hai?</h3>
+      <p class="muted" style="margin:4px 0">✓ Sirf tumhari likhi hui dawaiyon me se jawab deta hai</p>
+      <p class="muted" style="margin:4px 0">✓ Expired dawai alag laal me dikhti hai — galti se lene se bachaati hai</p>
+      <p class="muted" style="margin:4px 0">✓ Kaunsi dawai kitni leni hai — ye hum kabhi nahi batate, doctor/pharmacist se poochho</p>
+    </div>
   </section>
 
   </div>
@@ -162,7 +196,9 @@ html[data-font="xl"] .chip{font-size:19px;min-height:56px}
   <section>
     <div class="topbar"><h2 data-hi="Meri Almari" data-en="My Cabinet">Meri Almari</h2>
     <span></span></div>
-    <div class="chips sscroll" id="profileChips"></div>
+    <label for="medSearch">Dawai dhoondho</label>
+    <input id="medSearch" type="search" placeholder="Naam ya kaam likho…" autocomplete="off">
+    <div class="chips sscroll" id="profileChips" style="margin-top:12px"></div>
     <div id="medList" style="margin-top:8px"></div>
     <div class="card" id="lowCard"><h3 style="margin-top:0">Khatam hone wali — shopping list</h3><div id="lowList"><p class="muted">Abhi koi dawai kam nahi hai.</p></div></div>
   </section>
@@ -224,7 +260,7 @@ html[data-font="xl"] .chip{font-size:19px;min-height:56px}
       <div><label for="fontSel">Akshar ka size</label><select id="fontSel"><option value="m">Madhyam</option><option value="l" selected>Bada</option><option value="xl">Bahut bada</option></select></div>
     </div>
     <p class="muted" style="margin-top:10px">Viewer mode me dawai jodna/badlav band rehta hai. Akshar bada karne se sab button aur naam bade ho jayenge.</p>
-    <div class="row" style="margin-top:6px"><button type="button" id="demoBtn" data-hi="Demo dawaiyan bharo" data-en="Fill demo medicines">Test ke liye demo dawaiyan bharo</button></div>
+    <div class="row" style="margin-top:6px"><button type="button" id="demoBtn" data-hi="Demo dawaiyan bharo" data-en="Fill demo medicines" style="min-height:46px;font-size:15.5px">Test demo dawaiyan bharo</button></div>
   </section>
   <section class="card">
     <h2 style="margin-top:0" data-hi="Medical ID (emergency ke liye)" data-en="Medical ID (for emergency)">Medical ID (emergency ke liye)</h2>
@@ -242,7 +278,7 @@ html[data-font="xl"] .chip{font-size:19px;min-height:56px}
 
   <section class="card no-print">
     <h2 style="margin-top:0" data-hi="Family member jodo" data-en="Add family member">Family member jodo</h2>
-    <div class="row"><input id="newProfile" style="flex:1" placeholder="Naam likho — jaise Maa, Papa"><button type="button" id="addProfileBtn" data-hi="Jodo" data-en="Add">Jodo</button></div>
+    <div class="row"><input id="newProfile" style="flex:1;min-width:0" placeholder="Naam likho… (Maa, Papa)" autocomplete="off"><button type="button" id="addProfileBtn" data-hi="Jodo" data-en="Add">Jodo</button></div>
     <p class="muted">Viewer mode Parivaar screen ke Settings me chuno — viewer dawai jodega/nahi, sirf dekhega.</p>
     <div class="row" style="margin-top:8px">
       <button type="button" id="exportBtn" data-hi="Saara data download (JSON)" data-en="Download all data (JSON)">Saara data download (JSON)</button>
@@ -283,6 +319,8 @@ function startEdit(id){const m=state.meds.find(x=>x.id===id); if(!m||isViewer())
 const $=id=>document.getElementById(id);
 const isViewer=()=>role==='viewer';
 
+function fmtDate(iso){if(!iso) return '—'; const d=new Date(iso+'T00:00:00'); return isNaN(d)?iso:new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',year:'numeric'}).format(d)}
+function fmtDT(iso){const d=new Date(iso); return isNaN(d)?iso:new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).format(d)}
 function audit(action,target){state.audit=state.audit||[]; state.audit.push({by:state.active||'Main',role:role,action:action,target:target||'',at:new Date().toISOString()})}
 function effBatchExp(b){let d=b.expiry||''; if(b.openExp && (!d||b.openExp<d)) d=b.openExp; return d}
 function ensureBatches(m){if(!Array.isArray(m.batches)||!m.batches.length){m.batches=[{qty:m.qty||0,expiry:m.expiry||'',openExp:m.openExp||'',batch:m.batch||''}]} return m.batches}
@@ -296,9 +334,11 @@ function renderProfiles(){
     +'<button type="button" class="chip" id="allChip">Sab</button>';
   document.querySelectorAll('#profileChips .chip[data-p]').forEach(b=>b.onclick=()=>{state.active=b.dataset.p;save();render()});
   const ac=$('allChip'); if(ac) ac.onclick=()=>{state.active='Sab';save();render()};
+  const hp=$('headProfile'); if(hp) hp.textContent=(state.active&&state.active!=='Sab')?state.active:'Sab ki almari';
   $('f_member').innerHTML=state.profiles.map(p=>'<option'+(p===state.active?' selected':'')+'>'+esc(p)+'</option>').join('');
 }
-function visibleMeds(){return state.active==='Sab'?state.meds:state.meds.filter(m=>m.member===state.active)}
+let medQuery='';
+function visibleMeds(){let list=state.active==='Sab'?state.meds:state.meds.filter(m=>m.member===state.active); if(medQuery){const q=medQuery.toLowerCase(); list=list.filter(m=>(m.name+' '+m.salt+' '+m.purpose).toLowerCase().includes(q))} return list}
 function renderMeds(){
   const list=visibleMeds();
   if(!list.length){$('medList').innerHTML='<div class="card"><p>Abhi koi dawai nahi hai.</p><p class="muted">Neeche se pehli dawai jodo — strip ki photo lo, phir naam/expiry confirm karo.</p></div>';return}
@@ -306,12 +346,12 @@ function renderMeds(){
     const [cls,label]=statusOf(m); const e=effExp(m);
     return '<article class="card med"><div class="topbar"><h3>'+esc(m.name)+'</h3><span class="badge b-'+cls+'">'+esc(label)+'</span></div>'
     +'<p style="margin:4px 0">'+esc([m.salt,m.purpose].filter(Boolean).join(' · '))+'</p>'
-    +'<p class="muted" style="margin:2px 0">Expiry: <strong>'+esc(e||'—')+'</strong>'+(m.openExp&&m.openExp===e?' (khulne ke baad wali)':'')+' · Bachi: <strong>'+m.qty+'</strong></p>'
+    +'<p class="muted" style="margin:2px 0">Expiry: <strong>'+esc(fmtDate(e))+'</strong>'+(m.openExp&&m.openExp===e?' (khulne ke baad wali)':'')+' · Bachi: <strong>'+m.qty+'</strong></p>'
     +'<p class="muted" style="margin:2px 0">Kiske liye: '+esc(m.member||'—')+' · Jagah: '+esc(m.location||'—')+' · Source: '+esc(m.source||'—')+(m.batch?' · Batch: '+esc(m.batch):'')+'</p>'
-    +(ensureBatches(m).length>1?'<p class="muted" style="margin:2px 0">Packs: '+ensureBatches(m).map(b=>esc(effBatchExp(b)||'date nahi')+' — '+b.qty+' bache').join(' · ')+'</p>':'')
+    +(ensureBatches(m).length>1?'<p class="muted" style="margin:2px 0">Packs: '+ensureBatches(m).map(b=>esc(fmtDate(effBatchExp(b)))+' — '+b.qty+' bache').join(' · ')+'</p>':'')
     +(m.times&&m.times.length?'<p class="muted" style="margin:2px 0">Samay: '+esc(m.times.join(', '))+'</p>':'')
-    +'<div class="row no-print" style="margin-top:8px">'
-    +'<button type="button" class="primary" data-took="'+m.id+'" '+(isViewer()?'disabled':'')+'>✓ Ek goli li (took one)</button>'
+    +'<div class="row med-actions no-print" style="margin-top:12px">'
+    +'<button type="button" class="primary" data-took="'+m.id+'" '+((isViewer()||cls==='expired'||m.qty<=0)?'disabled':'')+'>'+(cls==='expired'?'Expired hai — pehle hatao':'✓ Ek goli li (took one)')+'</button>'
     +'<button type="button" data-edit="'+m.id+'" '+(isViewer()?'disabled':'')+'>Edit karo</button>'
     +'<button type="button" data-del="'+m.id+'" class="danger" '+(isViewer()?'disabled':'')+'>Hatao</button></div></article>';
   }).join('');
@@ -335,28 +375,30 @@ function renderDue(){
   const due=[];
   state.meds.forEach(m=>{syncMed(m); (m.times||[]).forEach(t=>{const snoozed=m.snoozedUntil&&m.snoozedUntil[t]&&Date.parse(m.snoozedUntil[t])>Date.now(); if(t<=hhmm && !slotDone(m,today,t) && !snoozed) due.push({m,t})})});
   if(!due.length){$('dueList').innerHTML='<p class="muted">Abhi koi dawai lene ka samay nahi aaya. Samay wali dawai jodne par yahan dikhega.</p>';return}
-  $('dueList').innerHTML=due.map(d=>'<div class="warnbox dose"><div class="dose-top"><span class="dose-time">'+esc(d.t)+'</span><span class="dose-name">'+esc(d.m.name)+'</span></div>'
+  $('dueList').innerHTML=due.map(d=>{if(statusOf(d.m)[0]==='expired') return '<div class="warnbox dose" style="border-left-color:var(--red);background:var(--red-bg)"><div class="dose-top"><span class="dose-time timepill">'+esc(d.t)+'</span><span class="dose-name">'+esc(d.m.name)+'</span><span class="badge b-expired">EXPIRED — mat lo</span></div><div class="muted">Ye dawai expired hai. Lene se pehle doctor/pharmacist se poochho.</div><div class="dose-actions"><button type="button" data-skip="'+d.m.id+'|'+d.t+'" class="danger">Skip — nahi li</button></div></div>';
+    return '<div class="warnbox dose"><div class="dose-top"><span class="dose-time timepill">'+esc(d.t)+'</span><span class="dose-name">'+esc(d.m.name)+'</span></div>'
     +'<div class="muted">'+esc(d.m.member||'—')+' · Bachi: <strong class="num">'+d.m.qty+'</strong></div>'
     +'<div class="dose-actions">'
     +'<button type="button" data-donet="'+d.m.id+'|'+d.t+'" class="primary" '+(isViewer()?'disabled':'')+'>✓ Li hai (taken)</button>'
     +'<button type="button" data-snooze="'+d.m.id+'|'+d.t+'" '+(isViewer()?'disabled':'')+'>Snooze 30 min</button>'
-    +'<button type="button" data-skip="'+d.m.id+'|'+d.t+'" class="danger" '+(isViewer()?'disabled':'')+'>Skip — nahi li</button></div></div>').join('');
+    +'<button type="button" data-skip="'+d.m.id+'|'+d.t+'" class="danger" '+(isViewer()?'disabled':'')+'>Skip — nahi li</button></div></div>'}).join('');
   document.querySelectorAll('[data-donet]').forEach(b=>b.onclick=()=>{const [id,t]=b.dataset.donet.split('|'); const m=state.meds.find(x=>x.id===id); if(m){m.done=m.done||{}; m.done[today+' '+t]='taken'; m.lastTaken=today+' '+t; if(m.snoozedUntil) delete m.snoozedUntil[t]; tookOne(id,true); m.done[today+' '+t]='taken'; state.log.push({med:id,at:new Date().toISOString(),by:state.active,status:'taken',slot:t}); audit('dose taken',m.name+' '+t); save(); render();}});
   document.querySelectorAll('[data-snooze]').forEach(b=>b.onclick=()=>{const [id,t]=b.dataset.snooze.split('|'); const m=state.meds.find(x=>x.id===id); if(m){m.snoozedUntil=m.snoozedUntil||{}; m.snoozedUntil[t]=new Date(Date.now()+30*60000).toISOString(); audit('snooze 30min',m.name+' '+t); save(); render(); $('dueMsg').innerHTML='<div class="okbox">Theek hai — 30 minute baad phir yaad dilayenge. Tab tak ye dawai yahan nahi dikhegi.</div>';}});
   document.querySelectorAll('[data-skip]').forEach(b=>b.onclick=()=>{const [id,t]=b.dataset.skip.split('|'); const m=state.meds.find(x=>x.id===id); if(m){m.done=m.done||{}; m.done[today+' '+t]='skipped'; if(m.snoozedUntil) delete m.snoozedUntil[t]; state.log.push({med:id,at:new Date().toISOString(),by:state.active,status:'skipped',slot:t}); audit('dose skipped',m.name+' '+t); save(); render();}});
 }
-function renderAudit(){const box=$('auditList'); if(!box) return; const a=(state.audit||[]).slice(-20).reverse(); box.innerHTML=a.length?a.map(x=>'<div class="muted">'+esc(x.at)+' · <strong>'+esc(x.by)+'</strong> ('+esc(x.role)+') — '+esc(x.action)+(x.target?' · '+esc(x.target):'')+'</div>').join(''):'<p class="muted">Abhi koi badlav record nahi hai. Dawai jodoge, took-one ya snooze karoge to yahan likha aayega.</p>'}
+function renderAudit(){const box=$('auditList'); if(!box) return; const a=(state.audit||[]).slice(-20).reverse(); box.innerHTML=a.length?a.map(x=>'<div class="muted">'+esc(fmtDT(x.at))+' · <strong>'+esc(x.by)+'</strong> ('+esc(x.role)+') — '+esc(x.action)+(x.target?' · '+esc(x.target):'')+'</div>').join(''):'<p class="muted">Abhi koi badlav record nahi hai. Dawai jodoge, took-one ya snooze karoge to yahan likha aayega.</p>'}
 function renderMedId(){
   const m=state.medId||{}; $('m_name').value=m.name||''; $('m_allergy').value=m.allergy||''; $('m_cond').value=m.cond||''; $('m_emerg').value=m.emerg||'';
   if(m.emerg) $('callEmerg').href='tel:'+m.emerg.replace(/[^0-9+]/g,'');
 }
 function renderLowLog(){
-  const low=$('lowList'); if(low){const items=visibleMeds().filter(m=>{syncMed(m); if(m.qty<=0) return true; const perDay=(m.times||[]).length||1; return (m.qty/perDay)<=5;});
+  const low=$('lowList'); if(low){const items=visibleMeds().filter(m=>{syncMed(m); if(statusOf(m)[0]==='expired') return false; if(m.qty<=0) return true; const perDay=(m.times||[]).length||1; return (m.qty/perDay)<=5;});
     low.innerHTML=items.length?items.map(m=>{syncMed(m); const perDay=(m.times||[]).length||1; const days=m.qty>0?Math.floor(m.qty/perDay):0; return '<div class="muted">• <strong>'+esc(m.name)+'</strong> — '+m.qty+' bachi'+(days?(' (~'+days+' din chalegi)'):' (khatam!)')+' · '+esc(m.location||'jagah nahi likhi')+'</div>'}).join(''):'<p class="muted">Abhi sab theek hai — koi dawai 5 din se kam nahi bachi.</p>';}
   const lg=$('logList'); if(lg){const rows=(state.log||[]).slice(-20).reverse(); const nameOf=id=>{const mm=state.meds.find(x=>x.id===id); return mm?mm.name:'(hata di gayi dawai)'};
-    lg.innerHTML=rows.length?rows.map(r=>'<div class="muted">'+esc(r.at)+' · <strong>'+esc(nameOf(r.med))+'</strong> — '+esc(r.status||'taken')+(r.slot?' · samay '+esc(r.slot):'')+' · '+esc(r.by||'')+'</div>').join(''):'<p class="muted">Abhi koi dose mark nahi hua hai.</p>';}
+    lg.innerHTML=rows.length?rows.map(r=>'<div class="muted">'+esc(fmtDT(r.at))+' · <strong>'+esc(nameOf(r.med))+'</strong> — '+esc(r.status||'taken')+(r.slot?' · samay '+esc(r.slot):'')+' · '+esc(r.by||'')+'</div>').join(''):'<p class="muted">Abhi koi dose mark nahi hua hai.</p>';}
 }
-function render(){renderProfiles();renderMeds();renderDue();renderMedId();renderAudit();renderLowLog(); $('addForm').classList.toggle('hidden',isViewer());}
+function renderStats(){const now=new Date(),hhmm=now.toTimeString().slice(0,5),today=now.toISOString().slice(0,10); let dueN=0,soonN=0,lowN=0; state.meds.forEach(m=>{syncMed(m); const st=statusOf(m)[0]; if(st==='soon') soonN++; const perDay=(m.times||[]).length||1; if(st!=='expired'&&(m.qty<=0||(m.qty/perDay)<=5)) lowN++; (m.times||[]).forEach(t=>{const sn=m.snoozedUntil&&m.snoozedUntil[t]&&Date.parse(m.snoozedUntil[t])>Date.now(); if(t<=hhmm&&!slotDone(m,today,t)&&!sn) dueN++})}); const a=$('statDue'),b=$('statSoon'),c=$('statLow'); if(a)a.textContent=dueN; if(b)b.textContent=soonN; if(c)c.textContent=lowN;}
+function render(){renderProfiles();renderMeds();renderDue();renderMedId();renderAudit();renderLowLog();renderStats(); $('addForm').classList.toggle('hidden',isViewer());}
 $('roleSel').addEventListener('change',e=>{role=e.target.value; render();});
 $('langBtn').addEventListener('click',()=>{lang=lang==='hi'?'en':'hi'; $('langBtn').textContent=lang==='hi'?'English':'हिंदी'; document.querySelectorAll('[data-hi]').forEach(el=>{el.textContent=el.dataset[lang]}); document.documentElement.lang=lang;});
 let selectedFileName='';
@@ -465,12 +507,13 @@ $('askBtn').onclick=()=>{
   const ok=hit.filter(m=>statusOf(m)[0]!=='expired'), bad=hit.filter(m=>statusOf(m)[0]==='expired');
   let h='<div class="card" style="margin-top:10px">';
   h+='<h3 style="margin-top:0">Tumhari almari me se jawab</h3>';
-  if(ok.length) h+='<p><strong>Hai:</strong></p><ul>'+ok.map(m=>'<li><strong>'+esc(m.name)+'</strong> — '+m.qty+' bachi hain · Expiry '+esc(effExp(m)||'—')+' · '+esc(m.location||' jagah nahi likhi')+'</li>').join('')+'</ul>';
+  if(ok.length) h+='<p><strong>Hai:</strong></p><ul>'+ok.map(m=>'<li><strong>'+esc(m.name)+'</strong> — '+m.qty+' bachi hain · Expiry '+esc(fmtDate(effExp(m)))+' · '+esc(m.location||' jagah nahi likhi')+'</li>').join('')+'</ul>';
   else h+='<p>Tumhari list me is naam ki koi valid (bina-expired) dawai nahi mili.</p>';
   if(bad.length) h+='<div class="errbox"><strong>DHYAAN:</strong> Ye dawaiyan expired hain, mat lena: '+bad.map(m=>esc(m.name)).join(', ')+'</div>';
   h+='<p class="muted">Ye jawab sirf tumhari likhi list se hai. Kaunsi dawai kitni leni hai — ye doctor/pharmacist se poochho. App dose nahi batata.</p></div>';
   box.innerHTML=h;
 };
+if($('medSearch')) $('medSearch').addEventListener('input',e=>{medQuery=e.target.value.trim(); renderMeds();});
 document.querySelectorAll('.qchip').forEach(b=>b.onclick=()=>{$('q').value=b.textContent.trim(); $('askBtn').click();});
 setInterval(()=>{renderDue(); if('Notification' in window && Notification.permission==='granted'){const now=new Date(),hhmm=now.toTimeString().slice(0,5),today=now.toISOString().slice(0,10); state.meds.forEach(m=>{(m.times||[]).forEach(t=>{const snoozed=m.snoozedUntil&&m.snoozedUntil[t]&&Date.parse(m.snoozedUntil[t])>Date.now(); if(t===hhmm&&!snoozed&&!slotDone(m,today,t)) new Notification('Dawai ka samay: '+m.name,{body:'Label/doctor ke hisaab se di gayi dawai lo. Bachi hui: '+m.qty})})})}},30000);
 function showStep(n){wizardStep=n; ['wstep1','wstep2','wstep3'].forEach((id,i)=>{$(id).classList.toggle('hidden',i!==n-1)}); [1,2,3].forEach(i=>{const d=$('dot'+i); if(d) d.className='dot'+(i<n?' done':i===n?' now':'')}); const t=$('stepTitle'); if(t) t.textContent=n===1?'Step 1 / 3 — Strip ki photo lo':n===2?'Step 2 / 3 — Naam aur expiry pakka karo':'Step 3 / 3 — Kiske liye, kahan rakhi, kis samay';}
