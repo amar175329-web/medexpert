@@ -9,7 +9,8 @@ cd app && python3 -m http.server 8091
 ```
 
 ## Live URL
-GitHub repo: https://github.com/amar175329-web/medexpert — root kholne par app (`app/`) par redirect hota hai. Vercel production URL deploy ke baad yahan joda jayega.
+**Live app: https://medexpert-eight.vercel.app** (root kholne par `app/` par redirect hota hai)
+GitHub repo: https://github.com/amar175329-web/medexpert
 
 ## Is repo me kya hai
 - `app/index.html` — single-file PWA prototype (no build step), data browser `localStorage` me
