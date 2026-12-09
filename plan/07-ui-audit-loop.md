@@ -35,6 +35,17 @@ Fixes: Saaf karo halka ghost text-button right-aligned; desktop par Jodo item tr
 - File upload asal Chrome me test: image PASS, PDF PASS (chip dikha).
 Loop yahan roka gaya kyunke round 4 ki tasveerein saaf/professional lagi — 10 ke 10 round zabardasti nahi chalaye, par har round me asli tasveer dekhkar fix hua hai.
 
+## Round 5 — Apple-design skill ke saath professional pass (tasveerein: loop/r5)
+Skills check: `dickwu/apple-design-skill` (21.5K installs, 7.3K stars, skills.sh audits sab Pass) download karke SkillSpector se jaancha — skill me chalane wala code nahi hai (sirf Apple HIG markdown, 129 files), flag wali lines jhooti nikli (Apple ke apne docs me "display" shabd aur zero-width character). Isi liye adopt karke designer ko joda gaya (`design-apple-design`, ~/.agents/skills me bhi copy). `pbakaus/impeccable` (473K installs, 124K stars) ke skills.sh audit me **Snyk Fail + Socket Warn** aaya, isliye gate ke hisaab se install nahi kiya — uske anti-slop usool (side-stripe border, gradient, template cards) padhkar manually lagu kiye, binary nahi chalaya.
+Mili AI-look wali jagahen aur fixes:
+1. Gradient header → flat solid deep-green.
+2. Har heading ke niche haldi underline (template tell) → hata diya.
+3. Cards ke left me moti patti (side-stripe) → poori border, dose card halki hari background se alag.
+4. Serif display har heading par → saaf sans, hierarchy weight/size se.
+5. Bottom-nav me beech wala ubhra hua gol FAB → baaki tabs jaisa saaf tab (Apple tab-bar usool: tabs navigate karte hain, act nahi; chuna hua tab halki hari pill se dikhta hai).
+6. Smoke test me ab AI-tell checks hain: gradient header, side-stripe (6px/7px), serif-everywhere — mile to FAIL.
+Round 5 ki tasveerein (mobile Aaj/Almari, desktop) saaf lagi: koi kata hua text nahi, koi toota layout nahi, page errors zero, jsdom 11/11 PASS.
+
 ## Baaki (aage ke rounds me)
 - Asli parcha-PDF par OCR accuracy test (abhi code hai, asli file par naapa nahi).
 - Asli strip photo par PP-OCR accuracy (50–100 strips test-list, plan/02).

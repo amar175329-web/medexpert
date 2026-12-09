@@ -34,9 +34,13 @@ check "uploadBtn" "custom upload button (no native choose file)"
 check "fileToCanvas" "PDF first-page to canvas for OCR"
 check "dose-actions" "dose card structured actions"
 check "d.m.member" "due card shows member (bug fix)"
-check "statStrip" "home summary stats strip"
+check "statstrip" "home summary stats strip"
 check "medSearch" "almari medicine search"
 check "fmtDate" "human date formatting"
+if grep -q "linear-gradient(135deg" "$APP"; then echo "FAIL: gradient header (AI tell)"; fail=1; else echo "OK: no gradient header"; fi
+if grep -q "border-left:6px" "$APP"; then echo "FAIL: side-stripe border on med card"; fail=1; else echo "OK: no side-stripe med card"; fi
+if grep -q "border-left:7px" "$APP"; then echo "FAIL: side-stripe border on dose card"; fail=1; else echo "OK: no side-stripe dose card"; fi
+if grep -q "Noto Serif Devanagari" "$APP"; then echo "FAIL: serif display everywhere"; fail=1; else echo "OK: sans typography only"; fi
 for f in /home/ubuntu/work/medexpert/research/09-full-report-12-agents.md /home/ubuntu/work/medexpert/research/10-detail-decision-report.md /home/ubuntu/work/medexpert/research/11-phase2-plan.md; do
   [ -f "$f" ] && echo "OK: doc $f" || { echo "FAIL: doc $f"; fail=1; }
 done
