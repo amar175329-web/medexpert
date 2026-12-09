@@ -29,6 +29,11 @@ check "bottomnav" "bottom navigation (5 tabs)"
 check "screen-almari" "screen routing almari"
 check "wstep2" "jodo wizard step 2"
 check "fontSel" "font size setting"
+check "application/pdf" "file upload accepts PDF parcha"
+check "uploadBtn" "custom upload button (no native choose file)"
+check "fileToCanvas" "PDF first-page to canvas for OCR"
+check "dose-actions" "dose card structured actions"
+check "d.m.member" "due card shows member (bug fix)"
 for f in /home/ubuntu/work/medexpert/research/09-full-report-12-agents.md /home/ubuntu/work/medexpert/research/10-detail-decision-report.md /home/ubuntu/work/medexpert/research/11-phase2-plan.md; do
   [ -f "$f" ] && echo "OK: doc $f" || { echo "FAIL: doc $f"; fail=1; }
 done
