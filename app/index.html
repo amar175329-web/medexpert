@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0E4A38">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E4A38'/%3E%3Cpath d='M28 14h8v14h14v8H36v14h-8V36H14v-8h14z' fill='%23ffffff'/%3E%3C/svg%3E">
 <meta name="referrer" content="no-referrer">
 <script>
 /* Import map for PP-OCR (ppu-paddle-ocr) - sirf naam-map hai, kuch download nahi hota.
@@ -487,7 +488,7 @@ if($('fontSel')){$('fontSel').addEventListener('change',e=>{document.documentEle
 showStep(1);
 routeFromHash();
 render();
-if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register(location.pathname.indexOf('/app')===0?'sw.js':'app/sw.js').catch(()=>{})});}
 </script>
 </body>
 </html>
